@@ -1,6 +1,6 @@
 {
-   "name":"Misha Portfolio",
-   "short_name":"Portfolio",
+   "name":"Muhammad Naufal Dzakiy — Portfolio",
+   "short_name":"Naufal Dzakiy",
    "icons":[
       {
          "src":"/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
          "type":"image/png"
       }
    ],
-   "theme_color":"#1b1b1b",
-   "background_color":"#1b1b1b",
+   "theme_color":"#090d16",
+   "background_color":"#090d16",
    "display":"standalone"
 }

@@ -9,7 +9,7 @@ import styles from './styles.module.sass'
 
 const WEEKS_COUNT = 53
 
-const LEVEL_COLORS = ['#2a2a2a', '#524508', '#6C590A', '#907F0D', '#FFC107'] as const
+const LEVEL_COLORS = ['rgba(15, 30, 66, 0.85)', '#0c4a6e', '#0369a1', '#0284c7', '#38bdf8'] as const
 
 const containerVariants: Variants = {
     hidden: {},

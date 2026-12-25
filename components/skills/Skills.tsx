@@ -25,7 +25,10 @@ export const Skills: React.FC = () => {
                                 {group?.skills?.map((skill: SkillItemType, j) => (
                                     <li key={`skill-${String(i)}-${String(j)}`}>
                                         <label className={styles.label}>{skill.name}</label>
-                                        <Progress value={skill.level} />
+                                        <div className={styles.meterWrap}>
+                                            <Progress value={skill.level} />
+                                            <span className={styles.percent}>{`${skill.level}%`}</span>
+                                        </div>
                                     </li>
                                 ))}
                             </ul>

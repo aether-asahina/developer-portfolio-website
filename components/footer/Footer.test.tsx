@@ -7,6 +7,7 @@ import { Footer } from './Footer'
 describe('Footer', () => {
     it('renders copyright text with Next.js mention', () => {
         render(<Footer />)
+        expect(screen.getByText(/Muhammad Naufal Dzakiy/i)).toBeInTheDocument()
         expect(screen.getByText('Next.js')).toBeInTheDocument()
         expect(screen.getByText('TypeScript')).toBeInTheDocument()
     })

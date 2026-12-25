@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react'
 
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -7,38 +8,63 @@ import { Icon, IconTypes } from '@/components'
 import avatarPic from '@/public/avatar.webp'
 import { update } from '@/update'
 import { useSiteData } from '@/utils'
+import { formatDate } from '@/utils/date'
 
 import { findEarliestDate } from './utils'
 
 import styles from './styles.module.sass'
 
+const HeroScene = dynamic(() => import('@/components/hero-scene/HeroScene'), {
+    ssr: false
+})
+
 const divisor = 1000 * 60 * 60 * 24 * 365.2421897
+
+interface HeroVisualColumnProps {
+    name?: string
+}
+
+const HeroVisualColumn: React.FC<HeroVisualColumnProps> = ({ name }) => (
+    <div className={styles.avatarWrapper}>
+        <div className={styles.visualCard}>
+            <div className={styles.sceneCanvas}>
+                <HeroScene />
+            </div>
+
+            <div className={styles.identityDock}>
+                <div className={styles.dockAvatar}>
+                    <Image
+                        src={avatarPic}
+                        width={64}
+                        height={64}
+                        style={{ objectFit: 'cover' }}
+                        alt={`Hi I'm - ${name ?? 'Muhammad Naufal Dzakiy'} - Portrait`}
+                        priority
+                    />
+                </div>
+                <div className={styles.dockMeta}>
+                    <span className={styles.dockTag}>{'SYS.CORE // 3D INTERACTIVE'}</span>
+                    <span className={styles.dockName}>{name ?? 'Muhammad Naufal Dzakiy'}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+)
 
 export const Introduce: React.FC = () => {
     const data = useSiteData()
 
-    const [myAge, setMyAge] = React.useState<string>('000')
     const [myExp, setMyExp] = React.useState<string>('000')
 
     const expTime = useMemo(() => {
         const firstDate = data?.experience?.[0]?.period ? findEarliestDate(data.experience) : null
 
-        return new Date(firstDate ?? '2007-10-15T10:00:00').getTime()
+        return new Date(firstDate ?? '2024-09-01T00:00:00').getTime()
     }, [data?.experience])
 
-    const birthTime = useMemo(() => {
-        return new Date(data?.biography?.birthDate ?? '1989-09-09T05:15:00').getTime()
-    }, [data?.biography?.birthDate])
-
-    const dateUpdate = new Date(update).toLocaleDateString('en-us', {
-        day: 'numeric',
-        month: 'short',
-        weekday: 'long',
-        year: 'numeric'
-    })
+    const dateUpdate = formatDate(update, 'dddd, MMM D, YYYY')
 
     const tick = () => {
-        setMyAge(((Date.now() - birthTime) / divisor).toFixed(9))
         setMyExp(((Date.now() - expTime) / divisor).toFixed(9))
     }
 
@@ -46,27 +72,11 @@ export const Introduce: React.FC = () => {
         const timer = setInterval(() => tick(), 100)
 
         return () => clearInterval(timer)
-    }, [birthTime, expTime])
+    }, [expTime])
 
     return (
         <section className={styles.introduceSection}>
-            {/* Avatar with animated glow ring */}
-            <div className={styles.avatarWrapper}>
-                <div
-                    className={styles.avatarGlow}
-                    aria-hidden={'true'}
-                />
-                <div className={styles.avatarContainer}>
-                    <Image
-                        src={avatarPic}
-                        fill
-                        sizes={'(max-width: 768px) 240px, 45vw'}
-                        style={{ objectFit: 'cover' }}
-                        alt={"Hi I'm - Misha - Picture of the author"}
-                        priority
-                    />
-                </div>
-            </div>
+            <HeroVisualColumn name={data?.biography?.name} />
 
             <div className={styles.infoContainer}>
                 <div className={styles.header}>
@@ -84,8 +94,8 @@ export const Introduce: React.FC = () => {
                                     href={item.link}
                                     title={item.label}
                                     aria-label={item.label}
-                                    target={'_blank'}
-                                    rel={'noopener noreferrer'}
+                                    target={item.link.startsWith('mailto:') ? undefined : '_blank'}
+                                    rel={item.link.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                                     className={styles.link}
                                 >
                                     <Icon name={item.icon as IconTypes} />
@@ -111,12 +121,12 @@ export const Introduce: React.FC = () => {
                 {/* Live counter pills */}
                 <div className={styles.counterPills}>
                     <div className={styles.pill}>
-                        <span className={styles.pillValue}>{myAge}</span>
-                        <span className={styles.pillLabel}>{'My age'}</span>
-                    </div>
-                    <div className={styles.pill}>
                         <span className={styles.pillValue}>{myExp}</span>
                         <span className={styles.pillLabel}>{'Experience'}</span>
+                    </div>
+                    <div className={styles.pill}>
+                        <span className={styles.pillValue}>{data?.projects?.length ?? 0}</span>
+                        <span className={styles.pillLabel}>{'Projects'}</span>
                     </div>
                 </div>
 
@@ -136,13 +146,19 @@ export const Introduce: React.FC = () => {
 
                 <div className={styles.description}>
                     <p>
-                        {'I design systems, define'} <b>{'technical direction'}</b>
-                        {', and lead engineering teams through complete delivery cycles — from the first'}{' '}
-                        <b>{'architecture decision'}</b> {'to live production at scale.'}
+                        {'I build practical '}
+                        <b>{'full-stack web applications'}</b>
+                        {', '}
+                        <b>{'IoT telemetry systems'}</b>
+                        {', and '}
+                        <b>{'AI-powered developer tools'}</b>
+                        {
+                            ' — taking products from normalized database architecture and embedded firmware to responsive production interfaces.'
+                        }
                     </p>
                     <p>
                         {
-                            '19+ years of end-to-end ownership across government, media, and tech. I take products from 0 to launch and build the teams that sustain them.'
+                            'Informatics Engineering undergraduate at STMIK Kaputama, Google Student Ambassador (Batch 2, 2026–2027), and Developer Division contributor at Forum Programmer Kaputama (FPK Gen 3).'
                         }
                     </p>
                 </div>

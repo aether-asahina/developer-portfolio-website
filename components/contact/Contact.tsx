@@ -12,38 +12,40 @@ export const Contact: React.FC = () => {
 
     return (
         <section className={styles.contactSection}>
-            <h2 className={'pageTitle'}>{'Get In Touch'}</h2>
+            <div className={styles.contactCard}>
+                <h2 className={'pageTitle'}>{'Get In Touch'}</h2>
 
-            {data?.biography?.availableForWork && (
-                <div className={styles.availableBadge}>
-                    <span
-                        className={styles.dot}
-                        aria-hidden={'true'}
-                    />
-                    {'Open to new opportunities'}
+                {data?.biography?.availableForWork && (
+                    <div className={styles.availableBadge}>
+                        <span
+                            className={styles.dot}
+                            aria-hidden={'true'}
+                        />
+                        {'Open to new opportunities'}
+                    </div>
+                )}
+
+                <p className={styles.contactIntro}>
+                    {
+                        "I'm always open to discussing new projects, creative ideas, or opportunities to build something great."
+                    }
+                </p>
+
+                <div className={styles.socialLinks}>
+                    {data?.contactLinks?.map((link) => (
+                        <Link
+                            key={link.link}
+                            href={link.link}
+                            target={link.link.startsWith('mailto:') ? undefined : '_blank'}
+                            rel={link.link.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                            className={styles.socialLink}
+                            title={link.label}
+                        >
+                            <Icon name={link.icon as IconTypes} />
+                            <span>{link.label}</span>
+                        </Link>
+                    ))}
                 </div>
-            )}
-
-            <p className={styles.contactIntro}>
-                {
-                    "I'm always open to discussing new projects, creative ideas, or opportunities to build something great."
-                }
-            </p>
-
-            <div className={styles.socialLinks}>
-                {data?.contactLinks?.map((link) => (
-                    <Link
-                        key={link.link}
-                        href={link.link}
-                        target={'_blank'}
-                        rel={'noopener noreferrer'}
-                        className={styles.socialLink}
-                        title={link.label}
-                    >
-                        <Icon name={link.icon as IconTypes} />
-                        <span>{link.label}</span>
-                    </Link>
-                ))}
             </div>
         </section>
     )

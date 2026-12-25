@@ -92,16 +92,21 @@ export const Header: React.FC = () => {
             <section>
                 {/* Desktop navigation */}
                 <nav className={styles.desktopNav}>
-                    {menu.map((link) => (
-                        <a
-                            key={link.url}
-                            href={link.url}
-                            className={activeSection === link.url.replace('#', '') ? styles.active : undefined}
-                            onClick={(e) => handleNavClick(e, link.url)}
-                        >
-                            {link.label}
-                        </a>
-                    ))}
+                    {menu.map((link) => {
+                        const isActive = activeSection === link.url.replace('#', '')
+
+                        return (
+                            <a
+                                key={link.url}
+                                href={link.url}
+                                className={isActive ? styles.active : undefined}
+                                aria-current={isActive ? 'location' : undefined}
+                                onClick={(e) => handleNavClick(e, link.url)}
+                            >
+                                {link.label}
+                            </a>
+                        )
+                    })}
                 </nav>
 
                 <div className={styles.headerActions}>
@@ -138,16 +143,21 @@ export const Header: React.FC = () => {
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.2 }}
                     >
-                        {menu.map((link) => (
-                            <a
-                                key={link.url}
-                                href={link.url}
-                                className={activeSection === link.url.replace('#', '') ? styles.active : undefined}
-                                onClick={(e) => handleNavClick(e, link.url)}
-                            >
-                                {link.label}
-                            </a>
-                        ))}
+                        {menu.map((link) => {
+                            const isActive = activeSection === link.url.replace('#', '')
+
+                            return (
+                                <a
+                                    key={link.url}
+                                    href={link.url}
+                                    className={isActive ? styles.active : undefined}
+                                    aria-current={isActive ? 'location' : undefined}
+                                    onClick={(e) => handleNavClick(e, link.url)}
+                                >
+                                    {link.label}
+                                </a>
+                            )
+                        })}
                     </motion.nav>
                 )}
             </AnimatePresence>

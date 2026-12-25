@@ -27,3 +27,30 @@ jest.mock('next/link', () => ({
         </a>
     )
 }))
+
+if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
+    Object.defineProperty(window, 'matchMedia', {
+        writable: true,
+        configurable: true,
+        value: jest.fn().mockImplementation((query: string) => ({
+            matches: false,
+            media: query,
+            onchange: null,
+            addListener: jest.fn(),
+            removeListener: jest.fn(),
+            addEventListener: jest.fn(),
+            removeEventListener: jest.fn(),
+            dispatchEvent: jest.fn()
+        }))
+    })
+}
+
+if (typeof global.ResizeObserver === 'undefined') {
+    class MockResizeObserver {
+        public observe = jest.fn()
+        public unobserve = jest.fn()
+        public disconnect = jest.fn()
+    }
+
+    global.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver
+}

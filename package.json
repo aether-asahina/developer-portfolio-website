@@ -2,7 +2,7 @@
     "name": "developer-portfolio-website",
     "version": "2.0.3",
     "description": "Fully customizable, modern developer portfolio template built with Typescript, React and Next.js",
-    "author": "Misha Topchilo <miksoft.tm@gmail.com>",
+    "author": "Muhammad Naufal Dzakiy <azkylyss@gmail.com>",
     "license": "MIT",
     "keywords": [
         "software developer",
@@ -13,16 +13,17 @@
     ],
     "repository": {
         "type": "git",
-        "url": "https://github.com/miksrv/developer-portfolio-website.git"
+        "url": "https://github.com/aether-asahina/developer-portfolio-website.git"
     },
-    "homepage": "https://miksoft.pro",
+    "homepage": "https://naufal-dzakiy.vercel.app",
     "bugs": {
-        "url": "https://github.com/miksrv/developer-portfolio-website/issues"
+        "url": "https://github.com/aether-asahina/developer-portfolio-website/issues"
     },
     "scripts": {
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
+        "lint": "eslint",
         "test": "jest",
         "test:coverage": "jest --coverage",
         "eslint:check": "eslint",
@@ -37,7 +38,8 @@
         "next": "16.2.10",
         "next-seo": "^6.8.0",
         "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react-dom": "19.2.7",
+        "three": "^0.188.0"
     },
     "devDependencies": {
         "@eslint/compat": "^2.1.0",
@@ -51,6 +53,7 @@
         "@types/node": "24.13.3",
         "@types/react": "19.2.17",
         "@types/react-dom": "19.2.3",
+        "@types/three": "^0.188.0",
         "eslint": "^9.39.5",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-eslint-plugin": "^7.5.0",

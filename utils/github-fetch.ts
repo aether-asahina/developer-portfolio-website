@@ -44,7 +44,7 @@ export interface GithubData {
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
-const GITHUB_USERNAME = process.env.GITHUB_USERNAME ?? 'miksrv'
+const GITHUB_USERNAME = process.env.NEXT_PUBLIC_GITHUB_USERNAME || process.env.GITHUB_USERNAME || 'aether-asahina'
 const CONTRIBUTIONS_PROXY = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`
 const GITHUB_API = 'https://api.github.com'
 
@@ -53,8 +53,10 @@ function buildHeaders(): Record<string, string> {
         Accept: 'application/vnd.github.v3+json'
     }
 
-    if (process.env.GITHUB_TOKEN) {
-        headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+    const token = process.env.GITHUB_TOKEN?.trim()
+
+    if (token) {
+        headers.Authorization = `Bearer ${token}`
     }
 
     return headers

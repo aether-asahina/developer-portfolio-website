@@ -1,41 +1,59 @@
 .languagesSection
-    margin: 20px auto
+    margin: 24px auto
 
 .barTrack
     display: flex
     width: 100%
-    height: 10px
-    border-radius: 6px
+    height: 12px
+    border-radius: var(--border-radius-pill)
     overflow: hidden
     gap: 2px
-    margin: 10px 0 16px
+    margin: 14px 0 18px
+    padding: 2px
     background-color: var(--container-background)
+    backdrop-filter: var(--glass-blur)
+    -webkit-backdrop-filter: var(--glass-blur)
+    border: 1px solid var(--glass-border)
 
 .barSegment
     height: 100%
     transform-origin: left
-    border-radius: 2px
+    border-radius: var(--border-radius-pill)
 
 .legend
     display: flex
     flex-wrap: wrap
-    gap: 10px 20px
+    gap: 10px 14px
+    padding: 16px 20px
+    background-color: var(--container-background)
+    backdrop-filter: var(--glass-blur)
+    -webkit-backdrop-filter: var(--glass-blur)
+    border: 1px solid var(--glass-border)
+    border-radius: var(--border-radius)
+    box-shadow: var(--box-shadow)
 
 .legendItem
     display: flex
     align-items: center
-    gap: 6px
+    gap: 8px
+    padding: 4px 10px
+    border-radius: var(--border-radius-pill)
+    background-color: var(--btn-ghost-bg)
+    border: 1px solid var(--glass-border)
 
 .legendDot
-    width: 10px
-    height: 10px
+    width: 9px
+    height: 9px
     border-radius: 50%
     flex-shrink: 0
 
 .legendName
     color: var(--text-color-primary)
-    font-size: var(--font-size)
+    font-size: 13px
+    font-weight: 500
 
 .legendPercent
+    font-family: var(--font-mono)
+    font-variant-numeric: tabular-nums
     color: var(--text-color-third)
     font-size: var(--font-size-small)

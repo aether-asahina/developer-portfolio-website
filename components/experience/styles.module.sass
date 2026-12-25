@@ -1,41 +1,70 @@
 @use '../../styles/variables' as variables
 
 .experienceList
-    margin: 15px 0 0 20px
+    margin: 20px 0 0 8px
+    position: relative
+
+    & > div > div:last-child .experienceRole::before
+        bottom: 24px
 
     .experienceRole
         position: relative
-        padding: 14px 10px 18px 18px
-        border-left: 2px solid rgba(255, 193, 7, 0.2)
-        margin-bottom: 8px
+        min-width: 0
+        padding: 22px 24px
+        margin: 0 0 18px 20px
+        background-color: var(--container-background)
+        backdrop-filter: var(--glass-blur)
+        -webkit-backdrop-filter: var(--glass-blur)
+        border: 1px solid var(--glass-border)
+        border-radius: var(--border-radius)
+        box-shadow: var(--box-shadow)
+        transition: border-color 0.2s ease, transform 0.2s ease
 
-        &:last-child
-            border-left-color: transparent
+        @media screen and (max-width: variables.$mobileMaxWidth)
+            padding: 18px 16px
+            margin-left: 16px
+
+        &:hover
+            border-color: var(--glass-border-hover)
+
+        &::before
+            content: ''
+            position: absolute
+            left: -21px
+            top: 0
+            bottom: -20px
+            width: 2px
+            background: linear-gradient(180deg, var(--accent-cyan) 0%, rgba(37, 99, 235, 0.28) 100%)
 
         .timelineDot
             position: absolute
-            left: -7px
-            top: 18px
+            left: -26px
+            top: 24px
             width: 12px
             height: 12px
             border-radius: 50%
             background-color: var(--highlight-color)
             border: 2px solid var(--body-background)
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.6)
             flex-shrink: 0
 
         .dates
             display: flex
             align-items: center
-            gap: 8px
-            margin-bottom: 8px
+            flex-wrap: wrap
+            gap: 10px
+            margin-bottom: 10px
             font-size: var(--font-size-small)
+            font-family: var(--font-mono)
+            font-variant-numeric: tabular-nums
 
             .date
-                padding: 2px 8px
-                border-radius: var(--border-radius)
-                border: 1px solid var(--highlight-color)
-                background-color: var(--body-background)
+                padding: 3px 10px
+                border-radius: var(--border-radius-pill)
+                border: 1px solid var(--glass-border-hover)
+                background-color: var(--btn-ghost-bg)
                 color: var(--highlight-color)
+                font-weight: 500
 
             .period
                 color: var(--text-color-third)
@@ -49,24 +78,28 @@
 
         .role
             margin: 0
-            font-size: 1em
-            font-weight: 600
+            font-size: 1.08rem
+            font-weight: 700
+            color: var(--text-color-primary)
+            letter-spacing: -0.01em
 
         .currentBadge
             display: inline-block
-            padding: 2px 8px
+            padding: 3px 10px
             font-size: 11px
             font-weight: 600
-            letter-spacing: 0.5px
+            letter-spacing: 0.05em
             text-transform: uppercase
-            color: #111
-            background-color: var(--highlight-color)
-            border-radius: 4px
+            color: #ffffff
+            background-color: #0ea5e9
+            border-radius: var(--border-radius-pill)
 
         .duties
             color: var(--text-color-secondary)
-            font-size: var(--font-size-small)
-            line-height: 1.6
+            font-size: 14px
+            line-height: 1.65
+            text-align: left
+            max-width: 72ch
 
             @media screen and (max-width: variables.$mobileMaxWidth)
                 display: -webkit-box
@@ -86,7 +119,8 @@
             color: var(--highlight-color)
             cursor: pointer
             font-size: var(--font-size-small)
-            padding: 4px 0
+            font-weight: 600
+            padding: 6px 0
             margin-top: 4px
 
             &:hover
@@ -99,14 +133,19 @@
                 display: inline-block
 
         .skills
-            margin-top: 12px
+            margin-top: 14px
+            padding-top: 12px
+            border-top: 1px solid var(--glass-border)
             font-size: var(--font-size-small)
 
             li
                 display: flex
                 align-items: flex-start
-                gap: 8px
-                margin-bottom: 6px
+                gap: 10px
+                margin-bottom: 8px
+
+                &:last-child
+                    margin-bottom: 0
 
                 @media screen and (max-width: variables.$mobileMaxWidth)
                     flex-direction: column
@@ -114,9 +153,10 @@
 
             .area
                 color: var(--text-color-third)
+                font-weight: 500
                 white-space: nowrap
                 flex-shrink: 0
-                min-width: 80px
+                min-width: 96px
 
                 @media screen and (max-width: variables.$mobileMaxWidth)
                     min-width: auto
@@ -124,17 +164,19 @@
             .tagList
                 display: flex
                 flex-wrap: wrap
-                gap: 4px
+                gap: 6px
 
             .tag
                 display: inline-block
-                padding: 2px 8px
-                border-radius: var(--border-radius)
-                background-color: var(--container-background)
+                padding: 3px 10px
+                border-radius: var(--border-radius-pill)
+                background-color: var(--btn-ghost-bg)
+                border: 1px solid var(--btn-ghost-border)
                 color: var(--text-color-secondary)
                 white-space: nowrap
-                transition: background-color 0.8s ease-in-out, color 0.8s linear
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease
 
                 &:hover
-                    background-color: var(--highlight-color)
-                    color: var(--text-color-primary)
+                    background-color: var(--btn-ghost-bg-hover)
+                    border-color: var(--glass-border-hover)
+                    color: var(--highlight-color)

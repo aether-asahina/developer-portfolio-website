@@ -3,8 +3,9 @@
 exports[`Experience matches snapshot 1`] = `
 <DocumentFragment>
   <section>
-    <ul
+    <div
       class="experienceList"
+      role="list"
     >
       <div
         style="opacity: 0; transform: translateX(-100vw);"
@@ -12,8 +13,9 @@ exports[`Experience matches snapshot 1`] = `
         <div
           style="opacity: 0; transform: translateX(50px);"
         >
-          <li
+          <article
             class="experienceRole"
+            role="listitem"
           >
             <span
               aria-hidden="true"
@@ -99,13 +101,14 @@ exports[`Experience matches snapshot 1`] = `
                 </div>
               </li>
             </ul>
-          </li>
+          </article>
         </div>
         <div
           style="opacity: 0; transform: translateX(50px);"
         >
-          <li
+          <article
             class="experienceRole"
+            role="listitem"
           >
             <span
               aria-hidden="true"
@@ -150,10 +153,10 @@ exports[`Experience matches snapshot 1`] = `
             >
               Show more
             </button>
-          </li>
+          </article>
         </div>
       </div>
-    </ul>
+    </div>
   </section>
 </DocumentFragment>
 `;

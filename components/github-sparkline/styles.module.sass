@@ -1,13 +1,11 @@
 .sparklineSection
-    margin: 20px auto
+    margin: 24px auto
 
 .sparklineHeader
     display: flex
     align-items: baseline
     gap: 12px
     margin-bottom: 0
-
-    // pageTitle already has margin-bottom 20px; subtitle aligns baseline
 
 .sparklineSubtitle
     font-size: var(--font-size-small)
@@ -16,24 +14,27 @@
 
 .sparklineWrapper
     background-color: var(--container-background)
+    backdrop-filter: var(--glass-blur)
+    -webkit-backdrop-filter: var(--glass-blur)
     border-radius: var(--border-radius)
-    border: 1px solid rgba(255, 193, 7, 0.1)
-    padding: 16px
+    border: 1px solid var(--glass-border)
+    box-shadow: var(--box-shadow)
+    padding: 20px
     overflow: hidden
 
 .sparklineSvg
     width: 100%
-    height: 120px
+    height: 128px
     display: block
 
 .sparklineLine
     fill: none
     stroke: var(--highlight-color)
-    stroke-width: 1.5
+    stroke-width: 2
     stroke-linejoin: round
     stroke-linecap: round
     vector-effect: non-scaling-stroke
 
 .sparklineArea
     fill: var(--highlight-color)
-    opacity: 0.12
+    opacity: 0.16

@@ -10,7 +10,16 @@ jest.mock('next/image', () => ({
     default: jest.fn(({ alt }: { alt: string }) => <img alt={alt} />)
 }))
 
-const mockUseSiteData = jest.fn(() => ({
+type MockSiteData = {
+    biography?: {
+        bio?: {
+            lead?: string
+            bullets?: string[]
+        }
+    }
+}
+
+const mockUseSiteData = jest.fn<MockSiteData, []>(() => ({
     biography: {
         bio: {
             lead: 'I architect and deliver full-stack systems — from greenfield design to production.',
@@ -23,7 +32,7 @@ const mockUseSiteData = jest.fn(() => ({
 }))
 
 jest.mock('@/utils', () => ({
-    useSiteData: (...args: unknown[]) => mockUseSiteData(...args)
+    useSiteData: () => mockUseSiteData()
 }))
 
 describe('About Component', () => {

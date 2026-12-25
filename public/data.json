@@ -1,18 +1,17 @@
 {
     "biography": {
-        "name": "Misha",
-        "title": "Principal Engineer · Software Architect · Tech Lead",
-        "location": "California, USA",
-        "timezone": "Pacific, UTC-07:00",
-        "birthDate": "1989-09-09T05:15:00",
-        "availableForWork": false,
+        "name": "Muhammad Naufal Dzakiy",
+        "title": "Full-Stack Developer · AI & IoT Systems Builder",
+        "location": "North Sumatra, Indonesia",
+        "timezone": "WIB, UTC+07:00",
+        "availableForWork": true,
         "bio": {
-            "lead": "Tech Lead / Principal Engineer with 19+ years building and running production systems across government, media, and technology. I set technical direction, design architecture from scratch, and stay accountable through the full delivery cycle — from the first design decision to the system running in production.",
+            "lead": "Informatics Engineering undergraduate at STMIK Kaputama building production-oriented full-stack web applications, IoT computer-vision telemetry systems, local multi-agent AI tooling, and programmatic video pipelines.",
             "bullets": [
-                "10+ production systems shipped solo or as technical lead — architecture, backend, frontend, and infrastructure",
-                "Led engineering teams of 5–15 people across government, media, and enterprise software",
-                "Made the stack, architecture, and CI/CD calls that teams live with for years",
-                "Shipped in regulated, high-stakes environments: federal government platforms, high-traffic media, IoT hardware"
+                "Full-stack web engineering with Laravel 13, React, Next.js, TypeScript, Node.js, Tailwind CSS, and relational databases (MySQL/MariaDB & SQLite)",
+                "Embedded & IoT integration combining ESP32-CAM firmware, hysteresis automation, and Python CNN computer-vision inference",
+                "Google Student Ambassador (Batch 2, 2026–2027) and Developer Division contributor at Forum Programmer Kaputama (FPK Gen 3)",
+                "Applied AI orchestration, edge-ready architectures, and programmatic motion graphics using Remotion 4 and FFmpeg"
             ]
         }
     },
@@ -20,370 +19,225 @@
         {
             "icon": "github",
             "label": "GitHub",
-            "link": "https://github.com/miksrv"
-        },
-        {
-            "icon": "telegram",
-            "label": "Telegram",
-            "link": "https://t.me/miksoft"
-        },
-        {
-            "icon": "social",
-            "label": "Social",
-            "link": "https://facebook.com/miksoft.pro"
+            "link": "https://github.com/aether-asahina"
         },
         {
             "icon": "linkedin",
             "label": "LinkedIn",
-            "link": "https://www.linkedin.com/in/mikcatsvill/"
+            "link": "https://www.linkedin.com/in/muhammad-naufal-dzakiy-571757383"
+        },
+        {
+            "icon": "instagram",
+            "label": "Instagram",
+            "link": "https://www.instagram.com/lynnz_28"
+        },
+        {
+            "icon": "email",
+            "label": "Email",
+            "link": "mailto:azkylyss@gmail.com"
         }
     ],
     "skills": [
         {
-            "group": "Frontend Engineering",
+            "group": "Frontend & Interactive UI",
             "skills": [
                 {
                     "name": "TypeScript",
-                    "level": 90
+                    "level": 86
                 },
                 {
                     "name": "React / Next.js",
-                    "level": 92
+                    "level": 88
                 },
                 {
-                    "name": "Redux",
-                    "level": 85
+                    "name": "Tailwind CSS & Sass",
+                    "level": 90
                 },
                 {
-                    "name": "UI Architecture",
+                    "name": "Remotion & Framer Motion",
+                    "level": 84
+                }
+            ]
+        },
+        {
+            "group": "Backend & Full-Stack SaaS",
+            "skills": [
+                {
+                    "name": "PHP / Laravel 13",
+                    "level": 90
+                },
+                {
+                    "name": "Node.js / Express",
+                    "level": 84
+                },
+                {
+                    "name": "REST APIs & Auth Security",
+                    "level": 86
+                },
+                {
+                    "name": "Alpine.js & Blade",
                     "level": 88
                 }
             ]
         },
         {
-            "group": "Backend & APIs",
+            "group": "AI, IoT & Embedded Systems",
             "skills": [
                 {
-                    "name": "Node.js",
+                    "name": "ESP32 / ESP32-CAM",
+                    "level": 82
+                },
+                {
+                    "name": "Python & Computer Vision",
                     "level": 80
                 },
                 {
-                    "name": "PHP / Laravel",
+                    "name": "Multi-Agent AI Tooling",
                     "level": 85
                 },
                 {
-                    "name": "Python",
-                    "level": 70
-                },
-                {
-                    "name": "System Design",
-                    "level": 92
-                }
-            ]
-        },
-        {
-            "group": "Infrastructure & DevOps",
-            "skills": [
-                {
-                    "name": "Linux",
-                    "level": 90
-                },
-                {
-                    "name": "Docker",
-                    "level": 75
-                },
-                {
-                    "name": "CI/CD",
-                    "level": 90
-                },
-                {
-                    "name": "SQL & Databases",
+                    "name": "FFmpeg Media Automation",
                     "level": 82
                 }
             ]
         },
         {
-            "group": "AI & Automation",
+            "group": "Databases, Linux & Tooling",
             "skills": [
                 {
-                    "name": "LLM Integration",
-                    "level": 75
+                    "name": "MySQL / MariaDB & SQLite",
+                    "level": 88
                 },
                 {
-                    "name": "AI Features",
-                    "level": 72
+                    "name": "Linux & Termux ARM64",
+                    "level": 86
                 },
                 {
-                    "name": "Prompt Engineering",
-                    "level": 70
+                    "name": "Git & GitHub Workflows",
+                    "level": 88
                 },
                 {
-                    "name": "Workflow Automation",
-                    "level": 82
+                    "name": "Jest & PHPUnit Testing",
+                    "level": 78
                 }
             ]
         }
     ],
     "projects": [
         {
-            "image": "/images/observatory.webp",
-            "title": "Automated Home Observatory",
-            "link": "https://astro.miksoft.pro/",
-            "github": "https://github.com/miksrv/astronomy-portal",
-            "description": "Built a fully automated observatory from scratch, tying Raspberry Pi, Arduino, and Python together into one control system for remote telescope operation and image capture. The web layer handles real-time data streaming, user auth, and a celestial events calendar. Solo project — hardware interface, automation engine, backend API, and frontend all built and run by me."
+            "title": "FPK Mentoring & Treasury System",
+            "image": "/images/fpk-mentoring.webp",
+            "github": "https://github.com/naufaldzakiy777/fpk-mentoring",
+            "description": "Unified mentoring attendance and organizational treasury platform built with Laravel 13, PHP 8.3, Tailwind CSS v4, Alpine.js, and MySQL for Forum Programmer Kaputama. Features dynamic 20-second rotating QR codes with 6-digit backup PIN check-in, role-based Admin/Mentor/Mentee workflows, cash-dues ledger tracking, XLSX financial imports, arrears notifications, and hardened security controls."
         },
         {
-            "image": "/images/meteostation.webp",
-            "title": "IoT Weather Station",
-            "link": "https://meteo.miksoft.pro/",
-            "github": "https://github.com/miksrv/arduino-weather-station",
-            "description": "IoT system built in-house: custom Arduino firmware for multi-sensor data collection, a REST API serving live and historical readings, and a dashboard for visualization. Feeds into the observatory pipeline as a safety gate — imaging sessions pause automatically when conditions are bad."
+            "title": "LynnZz Invitation — Multi-Tenant Wedding SaaS",
+            "image": "/images/lynnzz-invitation.webp",
+            "description": "Production-grade multi-tenant digital wedding invitation SaaS built on Laravel 13, PHP 8.4, Tailwind CSS, Content-Security-Policy-hardened Alpine.js, and Midtrans Snap payment integration. Delivers isolated cultural and minimalist invitation themes, personalized guest link generation, moderated RSVP and wishes, native CSV/PDF exports, quota billing, and custom domain routing."
         },
         {
-            "image": "/images/asteroid.webp",
-            "title": "Asteroid Proximity Tracker",
-            "link": "https://asteroid.miksoft.pro/",
-            "github": "https://github.com/miksrv/asteroid-monitoring",
-            "description": "Data platform pulling from NASA's NeoWS API to track near-Earth asteroid approaches. Surfaces close-approach windows, velocity, estimated diameter, and orbital paths as a live dashboard — turning raw orbital mechanics data into something readable."
+            "title": "Selada Keriting Smart Monitor v2",
+            "image": "/images/selada-monitor.webp",
+            "github": "https://github.com/naufaldzakiy777/selada-keriting-monitor2",
+            "description": "Precision microclimate IoT telemetry, hysteresis-driven irrigation control, and 42-day curly lettuce growth monitoring system. Combines non-blocking ESP32-CAM hardware firmware with a Python CNN computer-vision API (Pillow & h5py model inference), agronomic decision-support scoring, and a high-contrast dark telemetry dashboard."
         },
         {
-            "image": "/images/geometki.webp",
-            "title": "Geo-Discovery Platform",
-            "link": "https://geometki.com/",
-            "description": "Geo-discovery platform on a microservices architecture (Next.js, PHP, MySQL) with interactive map exploration, user-generated content, photo uploads, and a gamified reputation system. Designed the data model, defined the service boundaries, and built it end-to-end from schema to deployment."
+            "title": "LynnZz AI Hub",
+            "image": "/images/lynnzz-ai-hub.webp",
+            "description": "Mobile-first local AI hub and multi-agent orchestrator engineered with Node.js 22, Express 5, native node:sqlite (DatabaseSync), and a zero-build vanilla web interface. Designed to run natively on Android Termux ARM64 with structured Markdown persistent memory and automated test coverage."
         },
         {
-            "image": "/images/lookatstars.webp",
-            "title": "Astronomy Outreach Channel",
-            "link": "https://t.me/look_at_stars",
-            "description": "Science-accurate astronomy channel covering celestial events, astrophotography, and observational data for a growing audience. Run solo — editorial pipeline, production workflow, and community engagement — as a long-running side project outside of software."
+            "title": "LynnZz OS",
+            "image": "/images/lynnzz-os.webp",
+            "link": "https://aether-asahina.github.io/LynnZz-OS/",
+            "github": "https://github.com/aether-asahina/LynnZz-OS",
+            "description": "Browser-based virtual desktop operating system built from scratch with zero-dependency HTML5, CSS3, JavaScript, and Canvas API. Includes a multi-window manager, interactive terminal emulator, sorting and pathfinding algorithm visualizers, and local student dataset exploration tools."
         },
         {
-            "image": "/images/cubesat.webp",
-            "title": "CubeSat Sim",
-            "github": "https://github.com/miksrv/cubesat-sim",
-            "description": "Flight software stack for a real, physical CubeSat, not a simulation on paper. Five independent Python services — OBC, EPS, ADCS, Payload, COMMS — model each satellite subsystem, communicating exclusively over MQTT like a real spacecraft bus and coordinated by a mission-lifecycle state machine. Runs today on a Raspberry Pi inside a 3D-printed frame, wired to real sensors — battery gauge, IMU, GPS, camera — relaying telemetry to a companion cloud ground station over HTTP and LoRa."
-        },
-        {
-            "image": "/images/groundstation.webp",
-            "title": "CubeSat Ground Station",
-            "link": "https://cubesat.miksoft.pro/",
-            "github": "https://github.com/miksrv/cubesat-groundstation",
-            "description": "Cloud-side counterpart to CubeSat Sim: ingests telemetry POSTed every 30 seconds by the satellite's COMMS service, stores it in MySQL, and renders it as a widget-based mission-control dashboard — subsystem health, live telemetry graphs, a mission event log, and a 3D orbit/ground-track globe built with three.js. PHP/CodeIgniter 4 REST API on the backend, React/TypeScript frontend with Redux Toolkit (RTK Query) and Apache ECharts."
-        },
-        {
-            "image": "/images/tars.webp",
-            "title": "TARS — Telegram AI Bot",
-            "github": "https://github.com/miksrv/telegram-ai-bot",
-            "description": "Telegram AI bot for a Russian astronomy community, named after the AI from Interstellar. Runs a pluggable conversational engine (Groq or OpenAI, swappable via config) with per-user adaptive personality, unprompted proactive posting, and persistent memory in SQLite. Talks to two companion always-on services over MQTT — a CubeSat ground station for live satellite telemetry and photos, and a star-chart generator for on-demand night-sky maps — turning the bot into the shared front end for the whole CubeSat project."
-        },
-        {
-            "image": "/images/starmap.webp",
-            "title": "Starmap Service",
-            "github": "https://github.com/miksrv/starmap-service",
-            "description": "Always-on Python renderer that generates night-sky star charts on demand and serves them to the TARS Telegram bot over MQTT, keeping the heavy astronomical catalogs and matplotlib rendering out of the bot process so a crash there never takes it down. Loads star, deep-sky-object, constellation, and JPL ephemeris catalogs once at startup, then renders full-sky, galactic, zenith, horizon, and optic-view charts through a single queued worker, publishing its own online/offline status so the bot always knows whether charts are available."
-        },
-        {
-            "image": "/images/uikit.webp",
-            "title": "Simple React UI Kit",
-            "link": "https://miksrv.github.io/simple-react-ui-kit/",
-            "github": "https://github.com/miksrv/simple-react-ui-kit",
-            "description": "Open-source, fully typed React component library — 17 production-ready components (Button, Select, Table, DatePicker, Dialog, and more), documented in a live Storybook. Themeable via CSS variables, accessible by default, and kept lightweight with React/dayjs as peer dependencies. Published on npm with CI-enforced linting, tests, and SonarCloud gates; powers the IoT Weather Station dashboard above."
+            "title": "Programmatic Motion & Video Suite",
+            "image": "/images/motion-video-suite.webp",
+            "description": "Code-driven video production suite built with React, TypeScript, Remotion 4 (@remotion/three, @remotion/effects), Tailwind CSS, and Python/FFmpeg pipelines. Renders 1080x1920 high-framerate educational quantum computing explainers, 3D hardware showcases, kinetic typography reels, and automated Google Student Ambassador event media."
         }
     ],
     "experience": [
         {
-            "period": ["09/01/2021"],
-            "role": "Lead Software Engineer",
-            "duties": "Technical lead for a large-scale React/TypeScript application, setting architecture and engineering standards for a distributed team. Designed the component architecture now used org-wide. Took automated test coverage from near-zero to 85%+ (unit, integration, visual regression) with Jest, Playwright, and RTL. Built the CI/CD pipeline with SonarQube quality gates, replacing manual regression testing and shortening time-to-merge. Added API simulation tooling and a dedicated test environment that cut frontend iteration time. Coordinate with UI/UX, backend, and QA leads on component and API contracts, and run regular code reviews to keep quality consistent across the team.",
+            "period": ["09/01/2026"],
+            "role": "Google Student Ambassador (Batch 2, 2026–2027) — STMIK Kaputama",
+            "duties": "Represent Google technologies on campus by organizing AI literacy initiatives, delivering technical workshops, and building automated content and FFmpeg/Remotion media workflows to help university students adopt modern developer and AI tools.",
             "skills": [
                 {
-                    "area": "Frontend",
-                    "stack": ["JavaScript", "TypeScript", "React", "Redux", "SASS", "TailwindCSS", "Storybook"]
+                    "area": "AI & Community",
+                    "stack": ["Gemini AI", "Technical Workshops", "Prompt Engineering"]
                 },
                 {
-                    "area": "Backend",
-                    "stack": ["RestAPI", "Go", "PostgreSQL"]
-                },
-                {
-                    "area": "Testing",
-                    "stack": ["Playwright", "Jest", "RTL"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Docker", "Git", "Jenkins", "SonarQube", "Linux", "GitHubActions"]
+                    "area": "Media Automation",
+                    "stack": ["Remotion", "FFmpeg", "TypeScript", "HTML5"]
                 }
             ]
         },
         {
-            "period": ["03/01/2018", "09/01/2024"],
-            "role": "Lead Software Engineer",
-            "duties": "Part-time, concurrent engagement alongside the Lead Software Engineer role above. Ran the full technical lifecycle for a portfolio of high-traffic WordPress platforms serving multiple media organizations under strict performance SLAs. Built custom PHP modules and MySQL schema changes to keep the sites reliable under peak load. Managed the VPS infrastructure stack — provisioning, security hardening, patch cadence, and disaster recovery. Built SEO tooling and social distribution integrations that grew audience reach across platforms. Designed custom themes balancing editorial UX with page performance. Sole point of contact for infrastructure and application issues across the portfolio.",
+            "period": ["09/01/2025"],
+            "role": "Developer Division — Forum Programmer Kaputama (FPK Gen 3)",
+            "duties": "Develop internal software platforms and technical tooling for the campus programming community, including the FPK Mentoring dynamic QR attendance and cash-dues treasury system, while collaborating on code reviews, database normalization, and peer web-development mentoring.",
             "skills": [
                 {
-                    "area": "Frontend",
-                    "stack": ["JavaScript", "jQuery", "TypeScript", "HTML", "CSS"]
+                    "area": "Full-Stack",
+                    "stack": ["Laravel 13", "PHP", "TailwindCSS", "Alpine.js", "MySQL"]
                 },
                 {
-                    "area": "Backend",
-                    "stack": ["PHP", "MySQL"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Linux"]
-                },
-                {
-                    "area": "CMS",
-                    "stack": ["WordPress"]
+                    "area": "Engineering",
+                    "stack": ["System Audit", "Git", "QR Auth", "REST API"]
                 }
             ]
         },
         {
-            "period": ["07/01/2021", "11/01/2022"],
-            "role": "Senior Frontend Developer",
-            "duties": "Contract role, concurrent with the Lead Software Engineer position above. Built a centralized QA portal giving engineering leadership visibility across 36 microservices for the first time. Built a Bitbucket integration that automated project data extraction, replacing a manual process. Wrote automated UI test suites for 36+ microservices from scratch using React Testing Library, Jest, and Playwright. Built a microservice for real-time test telemetry and an Allure aggregation plugin consolidating quality metrics into one dashboard. Extended CI/CD pipelines org-wide with quality gates and coverage thresholds. Led code review standards and contributed to accessibility testing practices.",
+            "period": ["07/01/2025"],
+            "role": "Independent Full-Stack, AI & IoT Developer",
+            "duties": "Design, build, and ship end-to-end software and hardware-integrated projects — spanning multi-tenant Laravel SaaS platforms with Midtrans payments, ESP32-CAM IoT & CNN computer-vision monitors, local Node.js multi-agent AI orchestrators on Termux ARM64, and programmatic React/Remotion video systems.",
             "skills": [
                 {
-                    "area": "Frontend",
-                    "stack": ["JavaScript", "TypeScript", "React", "Redux", "SASS", "SemanticUI"]
+                    "area": "Web & SaaS",
+                    "stack": ["TypeScript", "React", "Next.js", "Laravel", "Node.js", "SQLite"]
                 },
                 {
-                    "area": "Backend",
-                    "stack": ["RestAPI"]
-                },
-                {
-                    "area": "Testing",
-                    "stack": ["Playwright", "Jest", "RTL"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Git", "Jenkins", "Linux"]
+                    "area": "IoT & AI",
+                    "stack": ["ESP32-CAM", "Python", "Computer Vision", "Remotion"]
                 }
             ]
         },
         {
-            "period": ["08/01/2016", "07/01/2021"],
-            "role": "Engineering Team Lead",
-            "duties": "Led a cross-functional engineering team building systems for federal and regional government under strict compliance requirements. Built a payment integration with state banking infrastructure for a federal cashback program used by millions of citizens at launch. Built a COVID-19 monitoring and compliance system for the Orenburg region, integrated with federal APIs and driving real-time SMS notifications at regional scale. Took a citizen-government issue reporting portal from zero to production; it became the primary channel for municipal reporting in the region. Designed microservice infrastructure for e-document integration and regulatory compliance. Set technical direction across several concurrent government contracts, running delivery via Agile/Scrum while managing engineers, QA, and external stakeholders.",
+            "period": ["09/01/2024"],
+            "role": "Undergraduate Student, B.Sc. (S1) in Informatics Engineering — STMIK Kaputama",
+            "duties": "Pursuing a Bachelor's degree in Informatics Engineering with focus on software architecture, relational database design (3NF), algorithms, network security, embedded systems, and applied artificial intelligence.",
             "skills": [
                 {
-                    "area": "Frontend",
-                    "stack": ["JavaScript", "TypeScript", "React", "Redux", "CSS", "HTML", "SemanticUI"]
-                },
-                {
-                    "area": "Backend",
-                    "stack": ["RestAPI", "PHP", "MySQL", "PostgreSQL", "Python", "CodeIgniter"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Git", "Docker", "Jenkins", "Linux"]
+                    "area": "Core CS",
+                    "stack": ["Java", "JavaScript", "PHP", "Python", "SQL", "Linux"]
                 }
             ]
-        },
-        {
-            "period": ["04/01/2015", "08/01/2016"],
-            "role": "Full-Stack Developer",
-            "duties": "Built a distributed news aggregation platform with a high-throughput database layer to ingest and serve content from multiple live feeds under sustained load, including the UI and a banner ad integration API. Designed distributed schemas for high-load ingestion. Built APIs for telecom payment processing and a full billing system with accounting, subscriber management, and payment statistics dashboards. Set up CI/CD pipelines and backup infrastructure across all project environments. Wrote system documentation for administrators and solution architects.",
-            "skills": [
-                {
-                    "area": "Frontend",
-                    "stack": ["JavaScript", "jQuery", "CSS", "HTML"]
-                },
-                {
-                    "area": "Backend",
-                    "stack": ["RestAPI", "PHP", "MySQL"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Git", "Linux"]
-                },
-                {
-                    "area": "CMS",
-                    "stack": ["Drupal", "Joomla", "WordPress"]
-                }
-            ]
-        },
-        {
-            "period": ["10/01/2013", "04/01/2015"],
-            "role": "Full-Stack Developer",
-            "duties": "Designed the PostgreSQL spatial database for a production GIS system, optimized for large-scale spatial queries. Built the core GIS application in PHP/Yii and the mapping subsystem in Delphi with a JavaScript/jQuery frontend. Led the migration from a monolith to microservices, enabling independent deployment and better scalability. Implemented role-based access control. Owned deployment on client infrastructure and wrote developer and end-user documentation.",
-            "skills": [
-                {
-                    "area": "Frontend",
-                    "stack": ["JavaScript", "jQuery", "CSS", "HTML"]
-                },
-                {
-                    "area": "Backend",
-                    "stack": ["RestAPI", "PHP", "Yii", "MySQL", "PostgreSQL", "Delphi"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Git", "Linux"]
-                }
-            ]
-        },
-        {
-            "period": ["07/01/2011", "06/01/2012"],
-            "role": "Full-Stack Developer",
-            "duties": "Built a custom CMS from scratch in PHP/Laravel, including the admin interface, a PostgreSQL data layer, and a modular extension system for news, articles, and user management. Delivered client websites on the platform and built third-party integrations for hotel and flight booking services. Prototyped client MVPs under tight deadlines and provided post-launch technical support.",
-            "skills": [
-                {
-                    "area": "Frontend",
-                    "stack": ["JavaScript", "jQuery", "CSS", "HTML", "Bootstrap"]
-                },
-                {
-                    "area": "Backend",
-                    "stack": ["PHP", "MySQL"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Git", "Linux"]
-                }
-            ]
-        },
-        {
-            "period": ["10/01/2008", "07/01/2011"],
-            "role": "Systems & Network Engineer",
-            "duties": "Designed and deployed LAN infrastructure for residential and commercial clients, from cable and fiber splicing to switch configuration and Linux server administration. Managed subscriber servers with a focus on uptime, security hardening, and incident response. Installed alarm and video surveillance systems. Built a custom billing system in Delphi that automated invoicing and payment reconciliation — a self-initiated project that replaced a fully manual process.",
-            "skills": [
-                {
-                    "area": "Backend",
-                    "stack": ["PHP", "MySQL"]
-                },
-                {
-                    "area": "Infrastructure",
-                    "stack": ["Git", "Linux", "CentOS"]
-                }
-            ]
-        },
-        {
-            "period": ["06/01/2005", "12/01/2007"],
-            "role": "Hardware & Systems Technician",
-            "duties": "Assembled, configured, and maintained desktop systems and office equipment for commercial clients. Installed LAN cabling and configured network switches for performance and traffic management. Built a custom billing application in Delphi on my own initiative — my first real software project, and the reason I moved into engineering full-time.",
-            "skills": []
         }
     ],
     "seo": {
         "index": {
-            "title": "Misha — Principal Engineer · Software Architect · Tech Lead",
-            "description": "Tech Lead and Principal-level engineer with 19+ years of production experience across government, media, and technology. I set technical direction, design systems from scratch, and ship across frontend, backend, and infrastructure."
+            "title": "Muhammad Naufal Dzakiy — Full-Stack, AI & IoT Developer",
+            "description": "Portfolio of Muhammad Naufal Dzakiy (aether-asahina) — Informatics Engineering student at STMIK Kaputama, Google Student Ambassador, and developer building full-stack SaaS, IoT computer-vision systems, and AI tools."
         },
         "activity": {
-            "title": "Work Activity",
-            "description": "Real-time work activity: contributions, repositories, languages, and commit history. Open source involvement and coding patterns visualized."
+            "title": "GitHub Activity",
+            "description": "Open-source contributions, public repositories, language breakdown, and commit velocity for @aether-asahina."
         },
         "skills": {
             "title": "Technical Skills",
-            "description": "19+ years shipping production systems across government, media, and tech — full-stack engineering, distributed system design, DevOps, and applied AI integration.",
-            "skillsIntro": "These are measured by systems shipped and teams unblocked, not years accumulated. A candid read on where I operate at full capacity: architecture decisions, full-stack delivery, and the complete engineering lifecycle."
+            "description": "Core capabilities across full-stack web applications, backend SaaS security, ESP32-CAM IoT & computer vision, and programmatic media tooling.",
+            "skillsIntro": "Grounded in shipped systems across web, embedded hardware, and developer automation — focused on clean relational schemas, resilient APIs, and crisp interfaces."
         },
         "experience": {
-            "title": "Engineering Experience",
-            "description": "19+ years of technical leadership across government, media, and technology — from greenfield architecture to production, across 9 roles in 3 industries."
+            "title": "Experience & Affiliations",
+            "description": "Academic background, campus technical leadership, and independent full-stack, AI, and IoT software engineering."
         },
         "projects": {
-            "title": "Independent Projects",
-            "description": "Projects conceived, built, and operated end-to-end on my own — from embedded IoT hardware and satellite flight software to cloud platforms and web services. Each one is real and running, not a tutorial clone: I own every layer, from hardware interfacing and firmware to backend architecture and the frontend, and every trade-off in between."
+            "title": "Featured Projects",
+            "description": "Selected end-to-end systems built across multi-tenant Laravel SaaS, organizational platforms, ESP32-CAM IoT computer vision, local multi-agent AI orchestration, and programmatic video engineering."
         }
     }
 }

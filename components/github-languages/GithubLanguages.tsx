@@ -26,7 +26,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
     Vue: '#41b883'
 }
 
-const DEFAULT_COLOR = '#ffc107'
+const DEFAULT_COLOR = '#38bdf8'
 const MAX_LANGUAGES = 8
 
 export const GithubLanguages: React.FC = () => {

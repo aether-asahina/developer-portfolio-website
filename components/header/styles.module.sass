@@ -1,33 +1,51 @@
 @use '../../styles/variables' as variables
 
 .header
-    background-color: transparent
-    width: 100%
     position: fixed
-    z-index: 5
-    transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease
+    top: 14px
+    left: 0
+    right: 0
+    width: 100%
+    padding: 0 24px
+    z-index: 30
+    pointer-events: none
+    background: transparent
 
-    &.scrolled
-        background-color: var(--header-scrolled-bg)
-        backdrop-filter: blur(12px)
-        -webkit-backdrop-filter: blur(12px)
-        border-bottom: 1px solid var(--header-scrolled-border)
+    @media screen and (max-width: variables.$mobileMaxWidth)
+        top: 10px
+        padding: 0 16px
 
     section
-        height: 50px
+        pointer-events: auto
+        height: 56px
         display: flex
         justify-content: space-between
         align-items: center
-        max-width: var(--container-width)
+        max-width: calc(var(--container-width) - 48px)
         width: 100%
         margin: 0 auto
-        padding: 0
+        padding: 0 14px 0 18px
+        border-radius: 16px
+        background-color: var(--header-glass-bg)
+        backdrop-filter: var(--glass-blur)
+        -webkit-backdrop-filter: var(--glass-blur)
+        border: 1px solid var(--glass-border)
+        box-shadow: 0 12px 32px -14px rgba(2, 8, 24, 0.55)
+        transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease
+
+        @media screen and (max-width: variables.$mobileMaxWidth)
+            max-width: 100%
+
+    &.scrolled section
+        background-color: var(--header-scrolled-bg)
+        border-color: var(--header-scrolled-border)
+        box-shadow: 0 16px 40px -16px rgba(2, 8, 24, 0.72)
 
 // Desktop navigation
 .desktopNav
     display: flex
     align-items: center
-    gap: 10px
+    gap: 4px
 
     @media screen and (max-width: variables.$mobileMaxWidth)
         display: none
@@ -36,54 +54,61 @@
 .headerActions
     display: flex
     align-items: center
-    justify-content: end
-    gap: 4px
-    width: 100%
+    justify-content: flex-end
+    gap: 6px
+    width: auto
 
     @media screen and (max-width: variables.$mobileMaxWidth)
+        width: 100%
         justify-content: space-between
 
 // Shared anchor styles
 .desktopNav a,
 .mobileMenu a
-    display: inline-block
-    color: var(--text-color-primary)
+    display: inline-flex
+    align-items: center
+    color: var(--text-color-secondary)
     text-decoration: none
-    padding: 5px 10px
-    transition: background-color 0.25s ease-in-out, color 0.25s ease-in-out
-    font-weight: 400
-    border-radius: var(--border-radius)
+    padding: 7px 12px
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease
+    font-size: 13.5px
+    font-weight: 500
+    border-radius: var(--border-radius-sm)
+    border: 1px solid transparent
     cursor: pointer
     width: max-content
 
     &:hover
-        color: var(--highlight-color)
-        background-color: var(--body-background)
+        color: var(--text-color-primary)
+        background-color: var(--btn-ghost-bg)
 
     &:active
         opacity: 0.75
 
     &.active
         color: var(--highlight-color)
+        background-color: var(--btn-ghost-bg-hover)
+        border-color: var(--glass-border-hover)
 
 // Theme toggle button
 .themeToggle
     display: flex
     align-items: center
     justify-content: center
-    background: none
-    border: none
+    background: var(--btn-ghost-bg)
+    border: 1px solid var(--btn-ghost-border)
     cursor: pointer
     padding: 8px
-    min-width: 36px
-    min-height: 36px
-    border-radius: var(--border-radius)
+    min-width: 38px
+    min-height: 38px
+    border-radius: var(--border-radius-sm)
     color: var(--text-color-secondary)
-    transition: color 0.2s ease, background-color 0.2s ease
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease
 
     &:hover
         color: var(--highlight-color)
-        background-color: var(--btn-ghost-bg)
+        background-color: var(--btn-ghost-bg-hover)
+        border-color: var(--glass-border-hover)
 
     svg
         width: 18px
@@ -96,12 +121,17 @@
     justify-content: center
     align-items: center
     gap: 5px
-    background: none
-    border: none
+    background: var(--btn-ghost-bg)
+    border: 1px solid var(--btn-ghost-border)
+    border-radius: var(--border-radius-sm)
     cursor: pointer
     padding: 10px
-    min-width: 44px
-    min-height: 44px
+    min-width: 40px
+    min-height: 40px
+    transition: border-color 0.2s ease
+
+    &:hover
+        border-color: var(--glass-border-hover)
 
     @media screen and (max-width: variables.$mobileMaxWidth)
         display: flex
@@ -117,7 +147,7 @@
                 transform: rotate(-45deg) translate(5px, -4px)
 
 .burgerLine
-    width: 22px
+    width: 20px
     height: 2px
     background-color: var(--text-color-primary)
     border-radius: 2px
@@ -129,20 +159,24 @@
     display: none
 
     @media screen and (max-width: variables.$mobileMaxWidth)
+        pointer-events: auto
         display: flex
         flex-direction: column
         position: absolute
-        top: 50px
-        left: 0
-        right: 0
+        top: 66px
+        left: 12px
+        right: 12px
         background-color: var(--mobile-menu-bg)
-        backdrop-filter: blur(12px)
-        -webkit-backdrop-filter: blur(12px)
-        border-bottom: 1px solid var(--mobile-menu-border)
-        padding: 8px 0 12px
+        backdrop-filter: var(--glass-blur)
+        -webkit-backdrop-filter: var(--glass-blur)
+        border: 1px solid var(--mobile-menu-border)
+        border-radius: var(--border-radius)
+        box-shadow: var(--box-shadow)
+        padding: 8px
+        gap: 2px
 
         a
-            padding: 12px 20px
-            font-size: 15px
-            border-radius: 0
+            padding: 12px 14px
+            font-size: 14.5px
+            border-radius: var(--border-radius-sm)
             width: 100%

@@ -1,29 +1,49 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 
 import { AppProps, NextWebVitalsMetric } from 'next/app'
+import dynamic from 'next/dynamic'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
-import Script from 'next/script'
 
-import { Footer, Header, PrintResume, StarField } from '@/components'
+import { Footer, Header, PrintResume } from '@/components'
 import { DataProvider, ThemeProvider } from '@/utils'
 
 import '@/styles/theme.css'
 import '@/styles/globals.sass'
 
+const inter = Inter({
+    display: 'swap',
+    subsets: ['latin'],
+    variable: '--font-inter',
+    weight: ['400', '500', '600', '700']
+})
+
+const jetbrainsMono = JetBrains_Mono({
+    display: 'swap',
+    subsets: ['latin'],
+    variable: '--font-jetbrains-mono',
+    weight: ['400', '500', '600', '700']
+})
+
+const ThreeBackground = dynamic(() => import('@/components/three-background/ThreeBackground'), {
+    ssr: false
+})
+
 const App = ({ Component, pageProps }: AppProps) => {
-    const [starCount, setStarCount] = useState(1000)
     const router = useRouter()
     const is404 = router.pathname === '/404'
 
     useEffect(() => {
-        if (window.innerWidth <= 768) {
-            setStarCount(400)
+        document.documentElement.classList.add(inter.variable, jetbrainsMono.variable)
+
+        return () => {
+            document.documentElement.classList.remove(inter.variable, jetbrainsMono.variable)
         }
     }, [])
 
     return (
-        <>
+        <div className={`${inter.variable} ${jetbrainsMono.variable}`}>
             <Head>
                 <meta
                     name={'mobile-web-app-capable'}
@@ -38,13 +58,16 @@ const App = ({ Component, pageProps }: AppProps) => {
                     content={'black-translucent'}
                 />
                 <meta
+                    key={'theme-color-dark'}
                     name={'theme-color'}
-                    content={'#1b1b1b'}
+                    content={'#050a18'}
                     media={'(prefers-color-scheme: dark)'}
                 />
                 <meta
+                    key={'theme-color-light'}
                     name={'theme-color'}
-                    content={'#1b1b1b'}
+                    content={'#eaf2fd'}
+                    media={'(prefers-color-scheme: light)'}
                 />
                 <link
                     rel={'apple-touch-icon'}
@@ -74,12 +97,7 @@ const App = ({ Component, pageProps }: AppProps) => {
                 />
             </Head>
 
-            <StarField
-                starCount={starCount}
-                starColor={[255, 255, 255]}
-                speedFactor={0.05}
-                backgroundColor={'black'}
-            />
+            <ThreeBackground />
 
             <ThemeProvider>
                 <DataProvider>
@@ -100,43 +118,7 @@ const App = ({ Component, pageProps }: AppProps) => {
                     {!is404 && <Footer />}
                 </DataProvider>
             </ThemeProvider>
-
-            {process.env.NODE_ENV === 'production' && (
-                <>
-                    {/* Yandex.Metrika counter */}
-                    <Script
-                        id={'yandex-metrika'}
-                        strategy={'afterInteractive'}
-                    >
-                        {`
-                            (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-                            m[i].l=1*new Date();
-                            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-                            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-                            (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-                            ym(67613284, "init", {
-                                clickmap:true,
-                                referrer: document.referrer,
-                                url: location.href,
-                                accurateTrackBounce:true,
-                                trackLinks:true
-                            });
-                        `}
-                    </Script>
-                    <noscript>
-                        <div>
-                            {/* eslint-disable-next-line next/no-img-element */}
-                            <img
-                                src={'https://mc.yandex.ru/watch/67613284'}
-                                style={{ position: 'absolute', left: '-9999px' }}
-                                alt={''}
-                            />
-                        </div>
-                    </noscript>
-                </>
-            )}
-        </>
+        </div>
     )
 }
 

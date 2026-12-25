@@ -3,55 +3,70 @@
 .statsSection
     max-width: var(--container-width)
     width: 100%
-    margin: 30px auto
-    display: flex
-    justify-content: space-around
-    align-items: center
-    gap: 20px
-    padding: 24px 20px
-    background-color: var(--container-background)
-    border-radius: var(--border-radius)
-    border: 1px solid rgba(255, 193, 7, 0.12)
+    margin: 28px auto 0
+    display: grid
+    grid-template-columns: repeat(5, minmax(0, 1fr))
+    gap: 14px
+    padding: 0 24px
     position: relative
     z-index: 2
 
+    @media screen and (max-width: variables.$tabletMaxWidth)
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+
     @media screen and (max-width: variables.$mobileMaxWidth)
-        display: grid
-        grid-template-columns: repeat(2, 1fr)
-        gap: 20px 10px
-        padding: 20px 15px
-        margin: 20px 10px
-        width: auto
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 12px
+        padding: 0 16px
 
 .statItem
-    text-align: center
-    flex: 0
+    min-width: 0
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    justify-content: space-between
+    text-align: left
+    gap: 8px
+    padding: 18px 18px
+    background-color: var(--container-background)
+    backdrop-filter: var(--glass-blur)
+    -webkit-backdrop-filter: var(--glass-blur)
+    border-radius: var(--border-radius)
+    border: 1px solid var(--glass-border)
+    box-shadow: var(--box-shadow)
+    transition: border-color 0.2s ease, transform 0.2s ease
+
+    &:hover
+        border-color: var(--glass-border-hover)
+        transform: translateY(-2px)
 
     @media screen and (max-width: variables.$mobileMaxWidth)
+        padding: 16px 14px
+
         &:last-child
             grid-column: 1 / -1
 
 .statNumber
-    font-size: 3.4em
+    font-family: var(--font-mono)
+    font-variant-numeric: tabular-nums
+    font-size: clamp(1.85rem, 2.8vw, 2.4rem)
     font-weight: 700
-    color: var(--highlight-color)
-    line-height: 1
-    margin-bottom: 6px
+    color: var(--text-color-primary)
+    line-height: 1.05
     display: flex
     align-items: baseline
-    justify-content: center
+    justify-content: flex-start
     gap: 2px
     white-space: nowrap
 
-    @media screen and (max-width: variables.$mobileMaxWidth)
-        font-size: 2em
-
 .suffix
-    font-size: 0.7em
+    font-size: 0.72em
     font-weight: 600
+    color: var(--highlight-color)
 
 .statLabel
-    font-size: var(--font-size-small)
-    color: var(--text-color-secondary)
+    font-size: 11.5px
+    color: var(--text-color-third)
     text-transform: uppercase
-    letter-spacing: 0.5px
+    letter-spacing: 0.06em
+    font-weight: 500

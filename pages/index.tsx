@@ -18,6 +18,7 @@ import {
     Stats
 } from '@/components'
 import { GithubDataProvider, useSiteData } from '@/utils'
+import { SITE_URL } from '@/utils/tools'
 
 import styles from './styles/index.module.sass'
 
@@ -44,13 +45,15 @@ const MainPage: React.FC = () => {
                 openGraph={{
                     images: [
                         {
-                            height: 1333,
-                            url: 'https://miksoft.pro/avatar.webp',
-                            width: 1000
+                            height: 1024,
+                            url: `${SITE_URL}/avatar.webp`,
+                            width: 1024
                         }
                     ],
                     locale: 'en-US',
-                    siteName: 'miksoft.pro'
+                    siteName: data?.biography?.name
+                        ? `${data.biography.name} — Portfolio`
+                        : 'Muhammad Naufal Dzakiy — Portfolio'
                 }}
             />
 

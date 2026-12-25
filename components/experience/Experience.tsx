@@ -30,7 +30,10 @@ export const Experience: React.FC = () => {
 
     return (
         <section>
-            <ul className={styles.experienceList}>
+            <div
+                className={styles.experienceList}
+                role={'list'}
+            >
                 <PageTransition
                     parentVariants={parentVariants.slide}
                     childVariants={childVariants.slide}
@@ -39,8 +42,9 @@ export const Experience: React.FC = () => {
                         const isCurrent = !item.period?.[1]
 
                         return (
-                            <li
+                            <article
                                 className={styles.experienceRole}
+                                role={'listitem'}
                                 key={`exp-${i}`}
                             >
                                 <span
@@ -92,11 +96,11 @@ export const Experience: React.FC = () => {
                                         ))}
                                     </ul>
                                 )}
-                            </li>
+                            </article>
                         )
                     })}
                 </PageTransition>
-            </ul>
+            </div>
         </section>
     )
 }

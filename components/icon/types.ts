@@ -2,6 +2,8 @@ export const iconNames = {
     telegram: 'telegram',
     github: 'github',
     linkedin: 'linkedin',
+    instagram: 'instagram',
+    email: 'email',
     web: 'web',
     social: 'social',
     left: 'left',

@@ -3,14 +3,14 @@
     display: flex
     justify-content: flex-start
     align-items: center
-    gap: 1.5px
+    gap: 3px
 
     span
         display: flex
         height: 6px
         flex-grow: 1
-        background-color: var(--body-background)
-        border-radius: 8px
+        background-color: rgba(125, 211, 252, 0.14)
+        border-radius: var(--border-radius-pill)
 
         &.active
-            background-color: var(--highlight-color)
+            background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-cyan) 100%)

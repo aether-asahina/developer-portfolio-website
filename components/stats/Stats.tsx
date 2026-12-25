@@ -47,11 +47,13 @@ export const Stats: React.FC = () => {
     const data = useSiteData()
     const githubData = useGithubData()
 
-    const yearsExp = React.useMemo(() => {
-        const firstDate = data?.experience?.length ? findEarliestDate(data.experience) : null
-        const start = new Date(firstDate ?? '2005-06-01').getTime()
+    const [yearsExp, setYearsExp] = React.useState<number>(0)
 
-        return Math.floor((Date.now() - start) / (365.25 * 24 * 3600 * 1000))
+    useEffect(() => {
+        const firstDate = data?.experience?.length ? findEarliestDate(data.experience) : null
+        const start = new Date(firstDate ?? '2024-09-01').getTime()
+
+        setYearsExp(Math.max(0, Math.floor((Date.now() - start) / (365.25 * 24 * 3600 * 1000))))
     }, [data?.experience])
 
     const streak = React.useMemo(() => {

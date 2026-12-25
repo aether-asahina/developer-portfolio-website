@@ -6,7 +6,7 @@ Allow: /
 # Disallow: /en/auth
 
 # Specify the main mirror of the site
-Host: https://miksoft.pro
+Host: https://naufal-dzakiy.vercel.app
 
 # Sitemap for accelerated indexing
-Sitemap: https://miksoft.pro/sitemap.xml
+Sitemap: https://naufal-dzakiy.vercel.app/sitemap.xml

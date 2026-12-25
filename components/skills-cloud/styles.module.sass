@@ -1,19 +1,29 @@
 .tagsCloud
-    margin-top: 1em
-    text-align: center
+    margin-top: 14px
+    padding: 18px 20px
+    background-color: var(--container-background)
+    backdrop-filter: var(--glass-blur)
+    -webkit-backdrop-filter: var(--glass-blur)
+    border: 1px solid var(--glass-border)
+    border-radius: var(--border-radius)
+    box-shadow: var(--box-shadow)
+    text-align: left
     display: flex
     flex-wrap: wrap
-    justify-content: center
-    gap: 6px
+    justify-content: flex-start
+    gap: 8px
 
     li
         color: var(--text-color-secondary)
         font-size: var(--font-size-small)
-        background-color: var(--container-background)
-        border-radius: var(--border-radius)
-        transition: background-color .8s ease-in-out, color .8s linear
-        padding: 2px 6px
+        font-weight: 500
+        background-color: var(--btn-ghost-bg)
+        border: 1px solid var(--btn-ghost-border)
+        border-radius: var(--border-radius-pill)
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease
+        padding: 4px 12px
 
         &:hover
-            background-color: var(--highlight-color)
-            color: var(--text-color-primary)
+            background-color: var(--btn-ghost-bg-hover)
+            border-color: var(--glass-border-hover)
+            color: var(--highlight-color)

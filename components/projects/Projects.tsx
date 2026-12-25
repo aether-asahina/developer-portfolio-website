@@ -40,8 +40,8 @@ export const Projects: React.FC = () => {
                                     <Image
                                         src={item.image}
                                         alt={item.title}
-                                        width={176}
-                                        height={176}
+                                        width={720}
+                                        height={720}
                                         loading={'lazy'}
                                     />
                                 </Link>
@@ -49,8 +49,8 @@ export const Projects: React.FC = () => {
                                 <Image
                                     src={item.image}
                                     alt={item.title}
-                                    width={176}
-                                    height={176}
+                                    width={720}
+                                    height={720}
                                     loading={'lazy'}
                                 />
                             )}

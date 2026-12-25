@@ -22,9 +22,18 @@ exports[`Skills matches snapshot 1`] = `
               React
             </label>
             <div
-              data-testid="progress"
-              data-value="90"
-            />
+              class="meterWrap"
+            >
+              <div
+                data-testid="progress"
+                data-value="90"
+              />
+              <span
+                class="percent"
+              >
+                90%
+              </span>
+            </div>
           </li>
           <li>
             <label
@@ -33,9 +42,18 @@ exports[`Skills matches snapshot 1`] = `
               TypeScript
             </label>
             <div
-              data-testid="progress"
-              data-value="80"
-            />
+              class="meterWrap"
+            >
+              <div
+                data-testid="progress"
+                data-value="80"
+              />
+              <span
+                class="percent"
+              >
+                80%
+              </span>
+            </div>
           </li>
         </ul>
       </div>
@@ -55,9 +73,18 @@ exports[`Skills matches snapshot 1`] = `
               Node.js
             </label>
             <div
-              data-testid="progress"
-              data-value="70"
-            />
+              class="meterWrap"
+            >
+              <div
+                data-testid="progress"
+                data-value="70"
+              />
+              <span
+                class="percent"
+              >
+                70%
+              </span>
+            </div>
           </li>
         </ul>
       </div>

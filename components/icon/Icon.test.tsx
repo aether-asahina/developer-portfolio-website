@@ -16,6 +16,18 @@ describe('Icon Component', () => {
         })
     })
 
+    it('renders instagram and email icons with stroke-width="1.75"', () => {
+        const { container: igContainer } = render(<Icon name={iconNames.instagram} />)
+        const igSvg = igContainer.querySelector('svg')
+        expect(igSvg).toBeInTheDocument()
+        expect(igSvg).toHaveAttribute('stroke-width', '1.75')
+
+        const { container: emailContainer } = render(<Icon name={iconNames.email} />)
+        const emailSvg = emailContainer.querySelector('svg')
+        expect(emailSvg).toBeInTheDocument()
+        expect(emailSvg).toHaveAttribute('stroke-width', '1.75')
+    })
+
     it('renders with default props if no additional props are provided', () => {
         const { container } = render(<Icon name={iconNames.telegram} />)
 
